@@ -1,0 +1,16 @@
+public class FactOfDigits {
+    public static int sumDigits(int num) {
+    
+        int fact = 1;
+        for(int i=num;i>=1;i--){
+            //int digit = num % 10;
+            fact= fact * i;
+            //num = num / 10;
+        }
+        return fact;
+    }
+   public static void main(String[] args) {
+        int n = 5;
+       System.out.println(sumDigits(n));
+    }
+}
