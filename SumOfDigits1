@@ -1,0 +1,16 @@
+public class SumOfDigits {
+    public static int sumDigits(int n) {
+        long num = Math.abs((long) n);
+        int sum = 0;
+        while (num > 0) {
+            int digit = (int) (num % 10);
+            sum = sum + digit;
+            num = num / 10;
+        }
+        return sum;
+    }
+   public static void main(String[] args) {
+        int n = 1234;
+       System.out.println(sumDigits(n));
+    }
+}
