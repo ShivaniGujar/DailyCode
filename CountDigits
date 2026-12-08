@@ -1,0 +1,19 @@
+class Solution {
+    public int countDigit(int n) {
+        //handle 0 countDigit
+        if(n==0){
+            return 1;
+
+        }
+        int count=0;
+        n=Math.abs(n);//Convert a negative number to its positive equivalent
+        while(n>0){
+            n=n/10;
+            count++;
+        }
+
+        return count;
+
+    }
+}
+
