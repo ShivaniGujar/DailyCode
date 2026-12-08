@@ -1,0 +1,39 @@
+import java.util.Scanner;
+class Practice{
+
+public int countNumber(int num){
+
+	int sum=0;
+
+	while(num>0){
+	int digit=num %10;//got last digit
+	sum=sum +digit;
+	num=num /10;
+	
+	}
+
+	return sum;
+
+}
+
+
+
+public static void main(String args[]){
+
+Scanner sc=new Scanner(System.in);
+
+System.out.println("Enter Number: ");
+int n=sc.nextInt();
+
+        Practice p = new Practice();
+	int sum=p.countNumber(n);
+
+
+
+	System.out.println("Sum of digits : "+sum);
+
+
+}
+
+
+}
