@@ -1,0 +1,49 @@
+
+12. Coding assignment
+Create a Java program that:
+1.	Creates an Employee class.
+2.	Creates an ArrayList<Employee>.
+3.	Adds three employees.
+4.	Iterates through the list.
+5.	Prints each employee's ID and name.
+6.	Tries to add a String into the employee list and observes the compiler error.
+Your development challenge: Explain why List<Employee> is safer than a raw List.
+
+import java.util.ArrayList;
+import java.util.List;
+
+class Employee  {
+    int id;
+    String name;
+
+    // Constructor
+    Employee(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+}
+
+class Main{
+    public static void main(String[] args) {
+
+        // Create ArrayList of Employee
+        List<Employee> employees = new ArrayList<>();
+
+        // Add three employees
+        employees.add(new Employee(101, "Rahul"));
+        employees.add(new Employee(102, "Priya"));
+        employees.add(new Employee(103, "Amit"));
+
+        // Iterate through the list
+        System.out.println("Employee Details:");
+
+        for (Employee emp : employees) {
+            System.out.println("ID: " + emp.id +
+                               ", Name: " + emp.name);
+        }
+
+        // Try to add a String into Employee list
+        // This line produces a compiler error:
+        //employees.add("Hello");
+    }
+}
