@@ -1,0 +1,96 @@
+*****************
+
+10. Coding assignment
+Build your own generic class called DataHolder<T>.
+
+Requirements:
+1. Create a private variable of type T.
+2. Create a constructor that accepts T.
+3. Create a setData() method.
+4. Create a getData() method.
+5. Test it with Integer, String and Double.
+6. Explain why you don't need three separate classes.
+Bonus challenge: Create a generic class Pair<K,V> that stores an employee ID and employee name.
+
+*****************
+
+
+
+public class GenericAssignment1 {
+
+    // Generic class holding a single value of type T
+    public static class DataHolder<T> {
+        private T data; // 1. Private variable of type T
+
+        // 2. Constructor accepting T
+        public DataHolder(T data) {
+            this.data = data;
+        }
+
+        // 3. Setter method
+        public void setData(T data) {
+            this.data = data;
+        }
+
+        // 4. Getter method
+        public T getData() {
+            return data;
+        }
+    }
+
+    // Bonus challenge: Generic pair holding two types K and V
+    public static class Pair<K, V> {
+        private K key;
+        private V value;
+
+        public Pair(K key, V value) {
+            this.key = key;
+            this.value = value;
+        }
+
+        public K getKey() {
+            return key;
+        }
+
+        public void setKey(K key) {
+            this.key = key;
+        }
+
+        public V getValue() {
+            return value;
+        }
+
+        public void setValue(V value) {
+            this.value = value;
+        }
+
+        @Override
+        public String toString() {
+            return "Pair{key=" + key + ", value=" + value + "}";
+        }
+    }
+
+    public static void main(String[] args) {
+        // 5. Test DataHolder<T> with Integer, String, and Double
+        DataHolder<Integer> intHolder = new DataHolder<>(42);
+        System.out.println("Initial Integer: " + intHolder.getData());
+        intHolder.setData(100);
+        System.out.println("Updated Integer: " + intHolder.getData());
+
+        DataHolder<String> stringHolder = new DataHolder<>("Hello Generics");
+        System.out.println("Initial String: " + stringHolder.getData());
+        stringHolder.setData("Updated Text");
+        System.out.println("Updated String: " + stringHolder.getData());
+
+        DataHolder<Double> doubleHolder = new DataHolder<>(19.99);
+        System.out.println("Initial Double: " + doubleHolder.getData());
+        doubleHolder.setData(29.95);
+        System.out.println("Updated Double: " + doubleHolder.getData());
+
+        // Bonus test: Employee ID (Integer) and Employee Name (String)
+        Pair<Integer, String> employee = new Pair<>(1042, "Aarav Sharma");
+        System.out.println("Employee -> ID: " + employee.getKey() + ", Name: " + employee.getValue());
+        employee.setValue("Aarav Kulkarni");
+        System.out.println("Updated Employee -> " + employee);
+    }
+}
